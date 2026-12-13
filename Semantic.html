@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media</title>
+    <style>
+        /* Step 1: Basic Styling */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f4;
+            color: #263238;
+            padding: 15px;
+        }
+
+
+        /* Step 2: Header */
+
+        header {
+            background-color: #173b49;
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #cbdde2;
+        }
+
+
+        /* Step 3: Navigation */
+
+        nav {
+            background-color: #e0efec;
+            padding: 12px;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #176354;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #173b49;
+            text-decoration: underline;
+        }
+
+
+        /* Step 4: Main Content */
+
+        /* Main Section */
+
+        main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+            align-items: stretch;
+        }
+
+        /* Latest Campus News */
+
+        #news {
+            background-color: #ffffff;
+            border: 1px solid #d5e0de;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        #news h2 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        /* News Articles */
+
+        #news article {
+            background-color: #ffffff;
+            border: 1px solid #dce5e3;
+            border-radius: 5px;
+            padding: 8px;
+            margin-bottom: 7px;
+            overflow: auto;
+        }
+
+        #news article:last-child {
+            margin-bottom: 0;
+        }
+
+        #news article img {
+            width: 85px;
+            height: 65px;
+            object-fit: cover;
+            float: left;
+            margin-right: 10px;
+        }
+
+        #news article h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        #news article p {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        /* Upcoming Events */
+
+        #events {
+            background-color: #edf5f3;
+            border: 1px solid #d5e0de;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        #events h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        #events ul {
+            padding-left: 18px;
+            margin-bottom: 15px;
+        }
+
+        #events li {
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        #events h3 {
+            font-size: 12px;
+            color: #176354;
+            margin-bottom: 5px;
+        }
+
+        #events p {
+            font-size: 11px;
+        }
+
+
+        /* Step 5: Sections and Articles */
+
+        section,
+        aside {
+            background-color: white;
+            border: 1px solid #d5e0de;
+            border-radius: 7px;
+            padding: 12px;
+        }
+
+        h2 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #263e46;
+        }
+
+        article {
+            border: 1px solid #dce5e3;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        article h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        article p {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+
+        /* Step 6: Images */
+
+        article img {
+            max-width: 100%;
+            height: auto;
+            float: left;
+            margin-right: 12px;
+            margin-bottom: 5px;
+        }
+
+        article::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+
+        /* Step 7: Upcoming Events */
+
+        aside ul {
+            padding-left: 20px;
+        }
+
+        aside li {
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        aside h3 {
+            font-size: 13px;
+            color: #176354;
+            margin-top: 15px;
+        }
+
+
+        /* Step 8: Campus Media */
+
+        /* Campus Media */
+
+        #media {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        #media h2 {
+            grid-column: 1 / -1;
+        }
+
+        #media article:first-of-type {
+            grid-column: 1 / -1;
+        }
+
+        #media article {
+            margin-bottom: 0;
+        }
+
+        audio,
+        video,
+        iframe {
+            max-width: 100%;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        video,
+        iframe {
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+        }
+
+
+        /* Step 9: Footer */
+
+        footer {
+            background-color: #173b49;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+
+        /* Step 10: Responsive Design */
+
+        @media (max-width: 600px) {
+
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            #media {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Campus Life</h1>
+        <p>News , events & student stories</p>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#media">Media</a>
+        <a href="#events">Events</a>
+    </nav>
+    <main>
+
+        <section id="news">
+
+            <h2>Latest Campus News</h2>
+
+            <article>
+                <h3>Welcome to Campus</h3>
+                <img src="campus.jpg" alt="Campus view" width="150">
+                <p>Discover student clubs, activities and campus life.</p>
+            </article>
+
+            <article>
+                <h3>Student Club Fair</h3>
+                <p>Meet new friends and explore your interests.</p>
+            </article>
+
+        </section>
+
+    </main>
+
+    <aside id="events">
+
+        <h2>Upcoming Events</h2>
+
+        <ul>
+            <li>Club Fair</li>
+            <li>Sports Day</li>
+            <li>Coding Workshop</li>
+        </ul>
+
+        <h3>All events free</h3>
+        <p>For students.</p>
+
+    </aside>
+
+    <section id="media">
+
+        <h2>Campus Media</h2>
+
+        <article>
+            <h3>Campus Podcast</h3>
+
+            <audio controls>
+                <source src="podcast.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </article>
+
+        <article>
+            <h3>Campus Tour</h3>
+
+            <video width="300" controls>
+                <source src="campus-tour.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </article>
+
+        <article>
+            <h3>Campus Location</h3>
+
+            <iframe src="https://www.google.com/maps?q=Kathmandu,Nepal&output=embed" width="300" height="200"
+                title="Campus Location">
+            </iframe>
+        </article>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Campus Life. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
