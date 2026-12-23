@@ -1,29 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FURNIRO</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        *{
+        * {
             padding: 0;
             margin: 0;
         }
-        .navbar{
+
+        .navbar {
             display: flex;
             justify-content: space-around;
-            background-color: navy;
-            color: white;
+            background-color: white;
+            color: 3A3A3A;
             padding: 15px;
+            height: 80px;
+            align-items: center;
             /* text-align: center; */
         }
 
-        .navbar h1 a{
-            color: white;
+        .navbar h1 a {
+            color: #3A3A3A;
             text-decoration: none;
         }
-        .navigation{
+
+        .navigation {
             display: flex;
             justify-content: space-evenly;
             list-style-type: none;
@@ -33,16 +38,16 @@
             font-size: 20px;
         }
 
-        .navigation a{
-            color: white;
+        .navigation a {
+            color: #3A3A3A;
             text-decoration: none;
         }
 
-        .navigation a:hover{
+        .navigation a:hover {
             color: bisque;
-            text-shadow: 1px 1px 1px black;
+            text-shadow: 1px 1px 1px #3A3A3A;
             /* font-size: 25px; */
-            text-decoration:double;
+            text-decoration: double;
         }
 
         .icons {
@@ -55,32 +60,212 @@
             /* text-align: center; */
         }
 
-        .icons i{
-            color: white;
+        .icons i {
+            color: 3A3A3A;
         }
 
-        .icons i:hover{
+        .icons i:hover {
             color: grey;
         }
 
+        /* 
         .hero{
             display: flex;
             background-image:url(pexels-photo-96919.avif);    
             height: 100%;   
             width: 100%;
+        } */
+
+        .hero img {
+            height: 700px;
+            width: 100%;
+            position: relative;
         }
 
-    
+        .hero .up {
+            position: absolute;
+            height: 350px;
+            width: 500px;
+            background-color: #F9F1E7;
+            display: block;
+
+            right: 10%;
+            top: 45%;
+        }
+
+        .hero p {
+            font-family: 'Courier New', Courier, monospace;
+            /* font-weight: bold; */
+            margin: 10px;
+            padding: 10px;
+        }
+
+        .hero h1 {
+            color: #B88E2F;
+            margin: 10px;
+            padding: 10px;
+        }
+
+        .hero .buy {
+            border: 0;
+            background-color: #B88E2F;
+            color: white;
+            width: 200px;
+            height: 80px;
+            margin-bottom: 20px;
+            margin-left: 20px;
+            padding: 10px;
+            transition: 0.5s;
+        }
+
+        .hero .buy:hover {
+            background-color: #d7b76e;
+            cursor: pointer;
+        }
+
+        .range {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .range .browse {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-top: 30px;
+            gap: 20px;
+        }
+
+        .range .browse>div>div {
+            height: 300px;
+            width: 250px;
+            background-color: #F9F1E7;
+            border-radius: 10px;
+        }
+
+        .range .browse h3 {
+            margin-top: 15px;
+        }
+
+        .range .browse>div:hover {
+            cursor: pointer;
+            transform: scale(1.03);
+        }
+
+        .explore {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 100px);
+            gap: 10px;
+            width: 100%;
+            /* height: 500px; */
+        }
+
+        .explore div {
+            background-color: #B88E2F;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Products Section */
+
+        .products {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .products h1 {
+            margin-bottom: 30px;
+            color: #3A3A3A;
+        }
+
+        /* Grid */
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* Individual Cards */
+
+        .product-card {
+            background-color: #F4F5F7;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            color: #3A3A3A;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #898989;
+            margin-bottom: 10px;
+        }
+
+        .product-info h4 {
+            color: #3A3A3A;
+        }
+
+        /* Hover */
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Show More Button */
+
+        .show-more {
+            margin-top: 35px;
+            padding: 12px 50px;
+            background-color: white;
+            color: #B88E2F;
+            border: 1px solid #B88E2F;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .show-more:hover {
+            background-color: #B88E2F;
+            color: white;
+        }
     </style>
 </head>
+
 <body>
     <nav class="navbar">
         <h1><a href="furniro.html">Furniro</a></h1>
         <ul class="navigation">
-            <a href="#"><li>Home</li></a>
-            <a href="#"><li>Shop</li></a>
-            <a href="#"><li>About</li></a>
-            <a href="#"><li>Contact</li></a>
+            <a href="#">
+                <li>Home</li>
+            </a>
+            <a href="#">
+                <li>Shop</li>
+            </a>
+            <a href="#">
+                <li>About</li>
+            </a>
+            <a href="#">
+                <li>Contact</li>
+            </a>
         </ul>
         <ul class="icons">
             <a href="#"><i class="fa fa-user"></i></a>
@@ -92,7 +277,128 @@
 
 
     <main class="hero">
-            <p></p>
+        <img src="hero.webp" alt="image">
+
+        <div class="up">
+            <p>New Arrival</p>
+            <h1>Discover Our <br> New Collection</h1>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Veniam cumque labore quisquam autem, provident
+                sunt!</p>
+            <button class="buy">BUY NOW</button>
+        </div>
     </main>
+
+    <div class="range">
+        <h1>Browse The Range</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+
+        <div class="browse">
+
+
+            <div>
+                <div class="dine"></div>
+                <h3>Dine</h3>
+            </div>
+
+
+            <div>
+                <div class="Living"></div>
+                <h3>Living</h3>
+            </div>
+
+            <div>
+                <div class="Bedroom"></div>
+                <h3>Bedroom</h3>
+
+            </div>
+        </div>
+    </div>
+
+
+    <section class="products">
+
+        <h1>Our Products</h1>
+
+        <div class="product-container">
+
+            <div class="product-card">
+                <img src="product1.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Syltherine</h3>
+                    <p>Stylish cafe chair</p>
+                    <h4>Rp 2.500.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product2.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Leviosa</h3>
+                    <p>Stylish cafe chair</p>
+                    <h4>Rp 2.500.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product3.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Lolito</h3>
+                    <p>Luxury big sofa</p>
+                    <h4>Rp 7.000.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product4.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Respira</h3>
+                    <p>Outdoor bar table</p>
+                    <h4>Rp 500.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product5.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Grifo</h3>
+                    <p>Night lamp</p>
+                    <h4>Rp 1.500.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product6.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Muggo</h3>
+                    <p>Small mug</p>
+                    <h4>Rp 150.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product7.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Pingky</h3>
+                    <p>Cute bed set</p>
+                    <h4>Rp 7.000.000</h4>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="product8.jpg" alt="Product">
+                <div class="product-info">
+                    <h3>Potty</h3>
+                    <p>Minimalist flower pot</p>
+                    <h4>Rp 500.000</h4>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="show-more">Show More</button>
+
+    </section>
+
 </body>
+
 </html>
